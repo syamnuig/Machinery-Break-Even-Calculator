@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Machinery Break‑Even Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Machinery Break‑Even Calculator</h1>
+    <p></p>
+  </header>
+  <section class="card info-card">
+	<h2>🛠️ How to Use</h2>
+	<p>The tool estimate how long it takes for a new machine to pay for itself, based on your costs and savings.</p>
+	<ul>
+		<li>Enter machine cost, life, savings per unit, extra fixed costs, and yearly volume.</li>
+		<li>Press Simulate.</li>
+		<li>See break‑even units, time, annual savings, and ROI.</li>
+		<li>Check the chart for cumulative savings vs. cost (hover for details).</li>
+		<li>Use Reset to restore defaults.</li>
+	</ul>
+  </section>
+  <main class="container">
+    <!-- Inputs -->
+    <section class="card">
+      <h2>Inputs</h2>
+      <div class="row">
+        <div>
+          <label>Machine purchase cost (€)</label>
+          <input id="purchaseCost" type="number" step="0.01" value="50000" min="0" />
+        </div>
+        <div>
+          <label>Useful life (years)</label>
+          <input id="usefulLife" type="number" step="1" value="5" min="1" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Variable cost saving per unit (€)</label>
+          <input id="savingPerUnit" type="number" step="0.01" value="2" min="0" />
+        </div>
+        <div>
+          <label>Additional fixed costs per year (€)</label>
+          <input id="extraFixed" type="number" step="0.01" value="2000" min="0" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Expected production volume per year (units)</label>
+          <input id="volumePerYear" type="number" step="1" value="20000" min="0" />
+        </div>
+        <div>
+          <label>Selling price per unit (€) <span class="muted">(optional)</span></label>
+          <input id="sellingPrice" type="number" step="0.01" placeholder="e.g., 10" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="primary" id="simulateBtn">Simulate</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div id="error" class="error" style="display:none;"></div>
+    </section>
+
+    <!-- Outputs -->
+    <section class="card">
+      <h2>Outputs</h2>
+      <div class="grid-2">
+        <div class="stat"><div class="label">Break‑even units</div><div id="outUnits" class="value">—</div></div>
+        <div class="stat"><div class="label">Break‑even time</div><div id="outTime" class="value">—</div></div>
+        <div class="stat"><div class="label">Annual savings</div><div id="outAnnual" class="value">—</div></div>
+        <div class="stat"><div class="label">ROI over life</div><div id="outROI" class="value">—</div></div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="label">Cumulative Savings vs Costs</div>
+        <svg id="chart" viewBox="0 0 600 240" preserveAspectRatio="none"></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Open Source | <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" target="_blank">GNU General Public License V3</a> | Machinery Break‑Even Calculator | Developed with AI, prompted and tested by <a href="https://github.com/syamnuig" target="_blank">SyamNair </a></span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
