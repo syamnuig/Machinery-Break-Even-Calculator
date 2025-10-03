@@ -217,11 +217,11 @@ function update() {
 
 els.simulateBtn.addEventListener("click", update);
 els.resetBtn.addEventListener("click", () => {
-  els.purchaseCost.value = 50000;
-  els.usefulLife.value = 5;
-  els.variableCost.value = 2;
-  els.extraFixed.value = 2000;
-  els.volumePerYear.value = 20000;
+  els.purchaseCost.value = "";
+  els.usefulLife.value = "";
+  els.variableCost.value = "";
+  els.extraFixed.value = "";
+  els.volumePerYear.value = "";
   els.sellingPrice.value = "";
   update();
 });
