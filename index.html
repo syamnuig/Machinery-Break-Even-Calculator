@@ -13,46 +13,44 @@
   </header>
   <main class="container">
     <!-- Inputs -->
-    <section class="card">
-      <h2>Inputs</h2>
-      <div class="row">
-        <div>
-          <label>Machine purchase cost (€)</label>
-          <input id="purchaseCost" type="number" step="0.01" value="50000" min="0" />
-        </div>
-        <div>
-          <label>Useful life (years)</label>
-          <input id="usefulLife" type="number" step="1" value="5" min="1" />
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label>Variable cost per unit (€)</label>
-          <input id="variableCost" type="number" step="0.01" value="8" min="0" />
-        </div>
-        <div>
-          <label>Additional fixed costs per year (€)</label>
-          <input id="extraFixed" type="number" step="0.01" value="2000" min="0" />
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label>Expected production volume per year (units)</label>
-          <input id="volumePerYear" type="number" step="1" value="20000" min="0" />
-        </div>
-        <div>
-          <label>Selling price per unit (€) <span class="muted">(optional)</span></label>
-          <input id="sellingPrice" type="number" step="0.01" placeholder="e.g., 10" />
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="primary" id="simulateBtn">Simulate</button>
-        <button id="resetBtn">Reset</button>
-      </div>
-
-      <div id="error" class="error" style="display:none;"></div>
-    </section>
+	<section class="card">
+		<h2>Inputs</h2>
+		<div class="row">
+			<div class="form-group">
+				<label>Machine purchase cost (€)</label>
+				<input id="purchaseCost" type="number" step="0.01" value="50000" min="0" />
+			</div>
+			<div class="form-group">
+				<label>Useful life (years)</label>
+				<input id="usefulLife" type="number" step="1" value="8" min="1" />
+			</div>
+		</div>
+		<div class="row">
+			<div class="form-group">
+				<label>Fixed costs per year (€)</label>
+				<input id="extraFixed" type="number" step="0.01" value="2000" min="0" />
+			</div>
+			<div class="form-group">
+				<label>Variable cost per unit (€)</label>
+				<input id="variableCost" type="number" step="0.01" value="8" min="0" />
+			</div>			
+		</div>
+		<div class="row">
+			<div class="form-group">
+				<label>Expected production volume per year (units)</label>
+				<input id="volumePerYear" type="number" step="1" value="20000" min="0" />
+			</div>
+			<div class="form-group">
+				<label>Selling price per unit (€) <span class="muted">(optional)</span></label>
+				<input id="sellingPrice" type="number" step="0.01" placeholder="e.g., 11" />
+			</div>			
+		</div>
+		<div class="btn-row">
+			<button class="primary" id="simulateBtn">Simulate</button>
+			<button id="resetBtn">Reset</button>
+		</div>
+		<div id="error" class="error" style="display:none;"></div>
+	</section>
 
     <!-- Outputs -->
     <section class="card">
