@@ -27,7 +27,7 @@ const fmtPercent = v =>
 const els = {
   purchaseCost: document.getElementById("purchaseCost"),
   usefulLife: document.getElementById("usefulLife"),
-  savingPerUnit: document.getElementById("savingPerUnit"),
+  variableCost: document.getElementById("variableCost"),
   extraFixed: document.getElementById("extraFixed"),
   volumePerYear: document.getElementById("volumePerYear"),
   sellingPrice: document.getElementById("sellingPrice"),
@@ -49,7 +49,7 @@ function parseInputs() {
   return {
     cost: parseFloat(els.purchaseCost.value),
     life: parseInt(els.usefulLife.value),
-    saving: parseFloat(els.savingPerUnit.value),
+    variableCost: parseFloat(els.variableCost.value),
     extra: parseFloat(els.extraFixed.value),
     volume: parseInt(els.volumePerYear.value),
     price: parseFloat(els.sellingPrice.value),
@@ -57,13 +57,13 @@ function parseInputs() {
 }
 
 // ---------- Validation ----------
-function validate({ cost, life, saving, extra, volume }) {
+function validate({ cost, life, variableCost, extra, volume }) {
   els.error.style.display = "none";
   const msgs = [];
   if (isNaN(cost) || cost <= 0) msgs.push("Purchase cost must be positive.");
   if (isNaN(life) || life <= 0) msgs.push("Useful life must be positive.");
-  if (isNaN(saving) || saving < 0)
-    msgs.push("Saving per unit must be zero or positive.");
+  if (isNaN(variableCost) || variableCost < 0)
+    msgs.push("Variable cost must be zero or positive.");
   if (isNaN(extra) || extra < 0)
     msgs.push("Extra fixed costs must be zero or positive.");
   if (isNaN(volume) || volume <= 0)
@@ -78,12 +78,10 @@ function validate({ cost, life, saving, extra, volume }) {
 }
 
 // ---------- Core Computation ----------
-function compute({ cost, life, saving, extra, volume, price }) {
-  // Contribution per unit = saving per unit (+ margin if selling price given)
-  let contribution = saving;
-  if (!isNaN(price) && price > 0) {
-    // If selling price is provided, assume contribution = price + saving
-    contribution = price - saving > 0 ? price - saving : saving;
+function compute({ cost, life, variableCost, extra, volume, price }) {
+  let contribution = 0;
+  if (!isNaN(price) && price > 0 && !isNaN(variableCost)) {
+	contribution = price - variableCost;
   }
 
   const annualContribution = contribution * volume - extra;
@@ -211,7 +209,7 @@ function update() {
 }
 
 // ---------- Event Listeners ----------
-["purchaseCost", "usefulLife", "savingPerUnit", "extraFixed", "volumePerYear", "sellingPrice"].forEach(
+["purchaseCost", "usefulLife", "variableCost", "extraFixed", "volumePerYear", "sellingPrice"].forEach(
   id => {
     els[id].addEventListener("input", update);
   }
@@ -221,7 +219,7 @@ els.simulateBtn.addEventListener("click", update);
 els.resetBtn.addEventListener("click", () => {
   els.purchaseCost.value = 50000;
   els.usefulLife.value = 5;
-  els.savingPerUnit.value = 2;
+  els.variableCost.value = 2;
   els.extraFixed.value = 2000;
   els.volumePerYear.value = 20000;
   els.sellingPrice.value = "";
